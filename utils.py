@@ -6,10 +6,10 @@ import os
 from datetime import datetime
 
 # Funzione per scaricare un pair
-def download_forex_pair(pair, start_date, end_date, output_dir="data"):
+def download_forex_pair(pair, start_date, end_date, timeframe, output_dir="data"):
     print(f"Scaricando dati per: {pair}")
     
-    data = yf.download(pair, start=start_date, end=end_date)
+    data = yf.download(pair, start=start_date, end=end_date, interval=timeframe)
     
     if data.empty:
         print(f"Nessun dato trovato per {pair}")

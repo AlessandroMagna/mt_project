@@ -12,6 +12,7 @@ with open("config.json", "r") as f:
     config = json.load(f)
 
 forex_pairs = config.get("forex_pairs", [])
+timeframe = config.get("timeframe")
 start_date = config.get("start_date")
 end_date = config.get("end_date")
 
@@ -24,5 +25,5 @@ except ValueError:
 
 # Scarica ogni pair
 for pair in forex_pairs:
-    UTILS.download_forex_pair(pair, start_date, end_date)
+    UTILS.download_forex_pair(pair, start_date, end_date, timeframe)
 
